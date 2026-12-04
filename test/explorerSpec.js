@@ -132,4 +132,34 @@ describe('explorer', function() {
       jasmine.DEFAULT_TIMEOUT_INTERVAL = originalTimeout;
     });
   });
+
+  describe('is_falcon_script', function() {
+    const falcon_script_hex = '10000102030405060708090a0b0c0d0e0f7520000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1fb9b3757575757551';
+
+    it('should detect a strict falcon script', function() {
+      expect(lib.is_falcon_script(falcon_script_hex)).toEqual(true);
+    });
+
+    it('should reject a non-falcon script', function() {
+      expect(lib.is_falcon_script('76a914000102030405060708090a0b0c0d0e0f101112131415161788ac')).toEqual(false);
+      expect(lib.is_falcon_script(null)).toEqual(false);
+    });
+  });
+
+  describe('falcon_address_from_script', function() {
+    it('should derive the correct mainnet falcon address from a strict falcon script', function() {
+      const falcon_script_hex = '10000102030405060708090a0b0c0d0e0f7520000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1fb9b3757575757551';
+      expect(lib.falcon_address_from_script(falcon_script_hex)).toEqual('fRfbpt3HTqKuxeqUUYXtG47VYhg15VQz4k');
+    });
+  });
+
+  describe('falcon_address_from_p2sh', function() {
+    it('should convert a P2SH address to the falcon address with the same payload', function() {
+      expect(lib.falcon_address_from_p2sh('93m5uCYPXxJzgdrHZ5NoHw69gmtP8J8HoU')).toEqual('fE7KkLtznV4i29JnPYMhfLW9tcD8PwmALm');
+    });
+
+    it('should return non-decodable input unchanged', function() {
+      expect(lib.falcon_address_from_p2sh('not-an-address')).toEqual('not-an-address');
+    });
+  });
 });
