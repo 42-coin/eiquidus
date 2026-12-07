@@ -162,4 +162,22 @@ describe('explorer', function() {
       expect(lib.falcon_address_from_p2sh('not-an-address')).toEqual('not-an-address');
     });
   });
+
+  describe('address_aliases', function() {
+    it('should map a P2SH address to itself plus the falcon alias', function() {
+      expect(lib.address_aliases('9QEnUA3JnXaFXCAjm6fC2naraT6otg6jmV')).toEqual(['9QEnUA3JnXaFXCAjm6fC2naraT6otg6jmV', lib.falcon_address_from_p2sh('9QEnUA3JnXaFXCAjm6fC2naraT6otg6jmV')]);
+    });
+
+    it('should map a falcon address to itself plus the P2SH alias', function() {
+      const falcon = lib.falcon_address_from_p2sh('9QEnUA3JnXaFXCAjm6fC2naraT6otg6jmV');
+      const aliases = lib.address_aliases(falcon);
+      expect(aliases[0]).toEqual(falcon);
+      expect(aliases[1]).toEqual('9QEnUA3JnXaFXCAjm6fC2naraT6otg6jmV');
+    });
+
+    it('should leave other address versions untouched', function() {
+      expect(lib.address_aliases('4Dhr5txw1nkUsSBFG3NyURpi8io4c6NKxZ')).toEqual(['4Dhr5txw1nkUsSBFG3NyURpi8io4c6NKxZ']);
+      expect(lib.address_aliases('not-an-address')).toEqual(['not-an-address']);
+    });
+  });
 });

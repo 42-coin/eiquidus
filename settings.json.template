@@ -1804,6 +1804,11 @@
       "address_version": {
         "mainnet": 95,
         "testnet": 127
+      },
+      // p2sh_address_version: The base58 version bytes of P2SH addresses on this chain, used to resolve P2SH <-> falcon address aliases (same 20-byte payload, different version byte)
+      "p2sh_address_version": {
+        "mainnet": 20,
+        "testnet": 196
       }
     },
     // heavycoin: A collection of settings that pertain to the democratic voting and reward capabilities of the heavycoin blockchain
