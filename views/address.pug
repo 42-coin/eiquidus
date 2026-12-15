@@ -117,9 +117,9 @@ block content
           if settings.address_page.page_header.show_description == true
             if settings.address_page.page_header.show_title != true
               #page-title-container
-                .sub-page-header.text-muted=settings.localization.a_description.replace('{1}', settings.coin.name).replace('{2}', (address.a_id == 'hidden_address' ? settings.localization.hidden_address : (address.a_id == 'unknown_address' ? settings.localization.unknown_address : address.a_id)))
+                .sub-page-header.text-muted=settings.localization.a_description.replace('{1}', settings.coin.name).replace('{2}', (address.a_id == 'hidden_address' ? settings.localization.hidden_address : (address.a_id == 'unknown_address' ? settings.localization.unknown_address : (address.display_a_id != null ? address.display_a_id : address.a_id))))
             else
-              .sub-page-header.text-muted=settings.localization.a_description.replace('{1}', settings.coin.name).replace('{2}', (address.a_id == 'hidden_address' ? settings.localization.hidden_address : (address.a_id == 'unknown_address' ? settings.localization.unknown_address : address.a_id)))
+              .sub-page-header.text-muted=settings.localization.a_description.replace('{1}', settings.coin.name).replace('{2}', (address.a_id == 'hidden_address' ? settings.localization.hidden_address : (address.a_id == 'unknown_address' ? settings.localization.unknown_address : (address.display_a_id != null ? address.display_a_id : address.a_id))))
       .cardSpacer.clearfix
     .card.card-default.border-0.card-address-summary.cardSpacer
       .card-header(style='position:relative;')
@@ -129,7 +129,7 @@ block content
           else if address.a_id == 'unknown_address'
             strong #{settings.localization.unknown_address}
           else
-            strong #{address.a_id}
+            strong #{address.display_a_id != null ? address.display_a_id : address.a_id}
         else
           strong #{claim_name}
         | &#8203;

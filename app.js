@@ -682,6 +682,9 @@ app.use('/ext/getaddresstxs/:address/:start/:length', function(req, res) {
     else
       req.params.min  = (req.params.min * 100000000);
 
+    // match all known encodings of the address (e.g. P2SH and falcon forms)
+    var addr_aliases = lib.address_aliases(req.params.address);
+
     db.get_address_txs_ajax(req.params.address, req.params.start, req.params.length, function(txs, count) {
       let data = [];
 
@@ -692,12 +695,12 @@ app.use('/ext/getaddresstxs/:address/:start/:length', function(req, res) {
           let vin = new Decimal('0');
 
           txs[i].vout.forEach(function(r) {
-            if (r.addresses == req.params.address)
+            if (addr_aliases.indexOf(r.addresses) > -1)
               out = out.add(new Decimal(r.amount.toString()));
           });
 
           txs[i].vin.forEach(function(s) {
-            if (s.addresses == req.params.address)
+            if (addr_aliases.indexOf(s.addresses) > -1)
               vin = vin.add(new Decimal(s.amount.toString()));
           });
 

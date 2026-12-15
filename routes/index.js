@@ -405,6 +405,9 @@ function route_get_address(res, hash) {
     // lookup address in local collection (including falcon/p2sh aliases)
     find_address_with_aliases(hash, function(address) {
       if (address) {
+        // display the falcon encoding when the stored address is the P2SH form (a_id stays as stored for db lookups)
+        address.display_a_id = lib.falcon_display_address(address.a_id);
+
         if (settings.claim_address_page.enabled == true) {
           // lookup claim_name for this address if exists
           db.get_claim_name(hash, function(claim_name) {
