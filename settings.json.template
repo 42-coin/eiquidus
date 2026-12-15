@@ -208,11 +208,11 @@
         "difficulty_panel": {
           // enabled: Enable/disable the difficulty panel (true/false)
           //          If set to false, the difficulty panel will be completely inaccessible
-          "enabled": false,
+          "enabled": true,
           // display_order: Determine which order this panel is shown from 1-5
           //                1 = far left panel, 5 = far right panel
           //                The panel will be disabled with a value of 0
-          "display_order": 0
+          "display_order": 2
         },
         // masternodes_panel: a collection of settings that pertain to the masternode panel which displays a count of online and unreachable masternodes (only applicable to masternode coins)
         "masternodes_panel": {
@@ -222,13 +222,13 @@
           // display_order: Determine which order this panel is shown from 1-5
           //                1 = far left panel, 5 = far right panel
           //                The panel will be disabled with a value of 0
-          "display_order": 2
+          "display_order": 0
         },
         // coin_supply_panel: a collection of settings that pertain to the coin supply panel which displays the current circulating coin supply value
         "coin_supply_panel": {
           // enabled: Enable/disable the coin supply panel (true/false)
           //          If set to false, the coin supply panel will be completely inaccessible
-          "enabled": false,
+          "enabled": true,
           // display_order: Determine which order this panel is shown from 1-5
           //                1 = far left panel, 5 = far right panel
           //                The panel will be disabled with a value of 0
@@ -238,11 +238,11 @@
         "price_panel": {
           // enabled: Enable/disable the price panel (true/false)
           //          If set to false, the price panel will be completely inaccessible
-          "enabled": false,
+          "enabled": true,
           // display_order: Determine which order this panel is shown from 1-5
           //                1 = far left panel, 5 = far right panel
           //                The panel will be disabled with a value of 0
-          "display_order": 0
+          "display_order": 4
         },
         // usd_price_panel: a collection of settings that pertain to the usd price panel which displays the current market price measured in USD
         "usd_price_panel": {
@@ -258,11 +258,11 @@
         "market_cap_panel": {
           // enabled: Enable/disable the market cap panel (true/false)
           //          If set to false, the market cap panel will be completely inaccessible
-          "enabled": false,
+          "enabled": true,
           // display_order: Determine which order this panel is shown from 1-5
           //                1 = far left panel, 5 = far right panel
           //                The panel will be disabled with a value of 0
-          "display_order": 0
+          "display_order": 5
         },
         // usd_market_cap_panel: a collection of settings that pertain to the market cap panel which displays the current market cap value measured in USD
         "usd_market_cap_panel": {
@@ -1065,7 +1065,7 @@
   "markets_page": {
     // enabled: Enable/disable the markets pages (true/false)
     //          If set to false, all market pages will be completely inaccessible
-    "enabled": false,
+    "enabled": true,
     // show_panels: Determine whether to show the panels configured in the shared_pages.page_header section across the top of this page (true/false)
     "show_panels": false,
     // show_nethash_chart: Determine whether to show the network hashrate chart configured in the shared_pages.network_charts.nethash_chart section across the top of this page (true/false)
@@ -1097,8 +1097,20 @@
     "show_market_select": true,
     // exchanges: Enable/disable api integration with any of the available built-in exchanges
     //            Enabled exchanges display a number of exchange-related metrics including market summary, 24 hour chart, most recent buy/sell orders and latest trade history
-    //            Supported exchanges: dex-trade, dexomy, freiexchange/freixlite, nestex, nonkyc, poloniex, qutrade, yobit
+    //            Supported exchanges: altquick, dex-trade, dexomy, freiexchange/freixlite, nestex, nonkyc, poloniex, qutrade, yobit
     "exchanges": {
+      // altquick: a collection of settings that pertain to the altquick.com exchange
+      "altquick": {
+        // enabled: Enable/disable the altquick.com exchange (true/false)
+        //          If set to false, the altquick page will be completely inaccessible and no market data will be downloaded for this exchange
+        "enabled": true,
+        // trading_pairs: An array of market trading pair symbols
+        //                You can add as many trading pairs as necessary
+        //                All entries must specify your coins symbol as it is displayed on the exchange, followed by a slash (/) and ending with the symbol of the market or asset that is being traded against
+        //                NOTE: altquick.com quotes all markets against BTC and uses QUOTE_BASE market symbols internally (ex: 42/BTC becomes BTC_42)
+        //                Ex: "LTC/BTC", "LTC/USDT", "LTC/ETH"
+        "trading_pairs": [ "42/BTC" ]
+      },
       // dextrade: a collection of settings that pertain to the dex-trade exchange
       "dextrade": {
         // enabled: Enable/disable the dex-trade exchange (true/false)
@@ -1215,9 +1227,9 @@
     "default_exchange": {
       // exchange_name: The name of the default exchange must exactly match the name of an exchange in the "exchanges" setting above
       //                See the list of supported exchanges above for the list of supported exchange names
-      "exchange_name": "freiexchange",
+      "exchange_name": "altquick",
       // trading_pair: The name of the trading pair for the default exchange must exactly match the name of a trading pair from the "exchanges" setting above
-      "trading_pair": "LTC/BTC"
+      "trading_pair": "42/BTC"
     }
   },
 
